@@ -1,103 +1,242 @@
-import Image from "next/image";
+'use client'
+
+import { useAuth } from '@/contexts/AuthContext'
+import { Header } from '@/components/layout/Header'
+import { Button } from '@/components/ui/Button'
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/Card'
+import { Building, Calculator, TrendingUp, Users, BarChart3, Shield } from 'lucide-react'
+import Link from 'next/link'
 
 export default function Home() {
-  return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+  const { user } = useAuth()
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+  return (
+    <div className="min-h-screen bg-gray-50">
+      <Header />
+      
+      {/* Hero Section */}
+      <section className="bg-gradient-to-r from-blue-600 to-blue-800 text-white py-20">
+        <div className="container mx-auto px-4 text-center">
+          <h1 className="text-4xl md:text-6xl font-bold mb-6">
+            VN Real Estate Investment Calculator
+          </h1>
+          <p className="text-xl md:text-2xl mb-8 max-w-3xl mx-auto">
+            Công cụ tính toán đầu tư bất động sản thông minh cho thị trường Việt Nam
+          </p>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            {user ? (
+              <Link href="/calculator">
+                <Button size="lg" className="bg-white text-blue-600 hover:bg-gray-100">
+                  Bắt đầu tính toán
+                </Button>
+              </Link>
+            ) : (
+              <Link href="/auth">
+                <Button size="lg" className="bg-white text-blue-600 hover:bg-gray-100">
+                  Đăng ký miễn phí
+                </Button>
+              </Link>
+            )}
+            <Button size="lg" variant="outline" className="border-white text-white hover:bg-white hover:text-blue-600">
+              Xem demo
+            </Button>
+          </div>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
+      </section>
+
+      {/* Features Section */}
+      <section className="py-20">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-16">
+            <h2 className="text-3xl md:text-4xl font-bold mb-4">
+              Tính toán đầu tư chính xác và toàn diện
+            </h2>
+            <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+              Phân tích ROI, IRR, dòng tiền và rủi ro với dữ liệu thị trường thực tế
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <Card className="text-center">
+              <CardHeader>
+                <Calculator className="h-12 w-12 text-blue-600 mx-auto mb-4" />
+                <CardTitle>Tính toán chính xác</CardTitle>
+                <CardDescription>
+                  Công thức tài chính chuẩn quốc tế với dữ liệu thị trường Việt Nam
+                </CardDescription>
+              </CardHeader>
+            </Card>
+
+            <Card className="text-center">
+              <CardHeader>
+                <TrendingUp className="h-12 w-12 text-green-600 mx-auto mb-4" />
+                <CardTitle>Phân tích đa kịch bản</CardTitle>
+                <CardDescription>
+                  So sánh kịch bản lạc quan, cơ sở và bi quan để đánh giá rủi ro
+                </CardDescription>
+              </CardHeader>
+            </Card>
+
+            <Card className="text-center">
+              <CardHeader>
+                <BarChart3 className="h-12 w-12 text-purple-600 mx-auto mb-4" />
+                <CardTitle>Biểu đồ trực quan</CardTitle>
+                <CardDescription>
+                  Hiển thị dòng tiền, ROI, IRR qua biểu đồ dễ hiểu
+                </CardDescription>
+              </CardHeader>
+            </Card>
+
+            <Card className="text-center">
+              <CardHeader>
+                <Building className="h-12 w-12 text-orange-600 mx-auto mb-4" />
+                <CardTitle>Đa loại BĐS</CardTitle>
+                <CardDescription>
+                  Hỗ trợ căn hộ, đất nền, shophouse, officetel tại các thành phố lớn
+                </CardDescription>
+              </CardHeader>
+            </Card>
+
+            <Card className="text-center">
+              <CardHeader>
+                <Users className="h-12 w-12 text-red-600 mx-auto mb-4" />
+                <CardTitle>So sánh kịch bản</CardTitle>
+                <CardDescription>
+                  Lưu trữ và so sánh nhiều kịch bản đầu tư khác nhau
+                </CardDescription>
+              </CardHeader>
+            </Card>
+
+            <Card className="text-center">
+              <CardHeader>
+                <Shield className="h-12 w-12 text-indigo-600 mx-auto mb-4" />
+                <CardTitle>Cảnh báo rủi ro</CardTitle>
+                <CardDescription>
+                  Phát hiện các rủi ro tiềm ẩn và đưa ra khuyến nghị
+                </CardDescription>
+              </CardHeader>
+            </Card>
+          </div>
+        </div>
+      </section>
+
+      {/* How it works */}
+      <section className="py-20 bg-white">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-16">
+            <h2 className="text-3xl md:text-4xl font-bold mb-4">
+              Cách thức hoạt động
+            </h2>
+            <p className="text-xl text-gray-600">
+              Chỉ 3 bước đơn giản để có báo cáo đầu tư chi tiết
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div className="text-center">
+              <div className="bg-blue-100 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
+                <span className="text-2xl font-bold text-blue-600">1</span>
+              </div>
+              <h3 className="text-xl font-semibold mb-2">Nhập thông tin</h3>
+              <p className="text-gray-600">
+                Vốn chủ sở hữu, tỷ lệ vay, loại BĐS và thành phố
+              </p>
+            </div>
+
+            <div className="text-center">
+              <div className="bg-green-100 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
+                <span className="text-2xl font-bold text-green-600">2</span>
+              </div>
+              <h3 className="text-xl font-semibold mb-2">Tính toán tự động</h3>
+              <p className="text-gray-600">
+                Hệ thống phân tích dựa trên dữ liệu thị trường thực tế
+              </p>
+            </div>
+
+            <div className="text-center">
+              <div className="bg-purple-100 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
+                <span className="text-2xl font-bold text-purple-600">3</span>
+              </div>
+              <h3 className="text-xl font-semibold mb-2">Nhận báo cáo</h3>
+              <p className="text-gray-600">
+                ROI, IRR, dòng tiền và cảnh báo rủi ro chi tiết
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* CTA Section */}
+      <section className="py-20 bg-gray-900 text-white">
+        <div className="container mx-auto px-4 text-center">
+          <h2 className="text-3xl md:text-4xl font-bold mb-4">
+            Sẵn sàng bắt đầu đầu tư thông minh?
+          </h2>
+          <p className="text-xl mb-8 max-w-2xl mx-auto">
+            Tham gia cùng hàng nghìn nhà đầu tư đã sử dụng công cụ của chúng tôi
+          </p>
+          {user ? (
+            <Link href="/calculator">
+              <Button size="lg" className="bg-blue-600 hover:bg-blue-700">
+                Tính toán ngay
+              </Button>
+            </Link>
+          ) : (
+            <Link href="/auth">
+              <Button size="lg" className="bg-blue-600 hover:bg-blue-700">
+                Đăng ký miễn phí
+              </Button>
+            </Link>
+          )}
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="bg-gray-800 text-white py-12">
+        <div className="container mx-auto px-4">
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
+            <div>
+              <div className="flex items-center space-x-2 mb-4">
+                <Building className="h-6 w-6" />
+                <span className="text-lg font-bold">VN Real Estate Calculator</span>
+              </div>
+              <p className="text-gray-400">
+                Công cụ tính toán đầu tư bất động sản hàng đầu Việt Nam
+              </p>
+            </div>
+            
+            <div>
+              <h4 className="font-semibold mb-4">Sản phẩm</h4>
+              <ul className="space-y-2 text-gray-400">
+                <li><Link href="/calculator" className="hover:text-white">Tính toán đầu tư</Link></li>
+                <li><Link href="/scenarios" className="hover:text-white">Quản lý kịch bản</Link></li>
+                <li><Link href="/compare" className="hover:text-white">So sánh</Link></li>
+              </ul>
+            </div>
+            
+            <div>
+              <h4 className="font-semibold mb-4">Hỗ trợ</h4>
+              <ul className="space-y-2 text-gray-400">
+                <li><a href="#" className="hover:text-white">Hướng dẫn sử dụng</a></li>
+                <li><a href="#" className="hover:text-white">FAQ</a></li>
+                <li><a href="#" className="hover:text-white">Liên hệ</a></li>
+              </ul>
+            </div>
+            
+            <div>
+              <h4 className="font-semibold mb-4">Pháp lý</h4>
+              <ul className="space-y-2 text-gray-400">
+                <li><a href="#" className="hover:text-white">Điều khoản sử dụng</a></li>
+                <li><a href="#" className="hover:text-white">Chính sách bảo mật</a></li>
+              </ul>
+            </div>
+          </div>
+          
+          <div className="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+            <p>&copy; 2024 VN Real Estate Calculator. All rights reserved.</p>
+          </div>
+        </div>
       </footer>
     </div>
-  );
+  )
 }
